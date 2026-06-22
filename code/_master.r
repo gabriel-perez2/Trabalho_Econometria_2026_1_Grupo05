@@ -3,7 +3,7 @@
 
 if (!require("pacman")) install.packages("pacman")
 
-pacman::p_load(tidyverse, stargazer, lmtest, sandwich, car, plm, fixest, plotly, basedosdados, wooldridge)
+pacman::p_load(tidyverse, stargazer, lmtest, sandwich, car, plm, fixest, plotly, basedosdados, wooldridge, geobr, sf)
 
 ROOT <- getwd() 
 INPDIR <- file.path(ROOT, "input")
