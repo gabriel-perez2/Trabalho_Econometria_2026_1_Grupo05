@@ -27,7 +27,7 @@ base_tordesilhas <- ctd %>%
 
 # 3. Puxando o PIB de 2010 (Variável Dependente)
 # ATENÇÃO: Para essa parte funcionar, você precisa do ID do projeto no Google Cloud
-set_billing_id("COLOQUE_SEU_ID_DO_PROJETO_AQUI") 
+set_billing_id("trab-econometria-g5")
 
 query_pib <- "
   SELECT id_municipio, pib 
