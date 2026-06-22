@@ -25,13 +25,17 @@ dir.create(MISDIR, showWarnings = FALSE, recursive = TRUE)
 # 3. Ordem de Execução dos Scripts (Pipeline do Projeto)
 # ==============================================================================
 
-# Executa o script da Questão 1 (Coleta, Tratamento e Merge)
-print("Executando o pipeline da Questão 1...")
+# Questão 1
+print("Executando Q1...")
 source(file.path(CODDIR, "1_coleta_e_merge.R"))
+source(file.path(CODDIR, "2_descritivas.R"))
+source(file.path(CODDIR, "3_graficos.R"))
+source(file.path(CODDIR, "4_regressoes.R"))
+source(file.path(CODDIR, "5_testes_f.R"))
 
-# Executa o script completo da Questão 2 (Curva de Phillips Brasileira)
-print("Executando o pipeline da Questão 2...")
-source(file.path(CODDIR, "2_curva_phillips.R")) 
+# Questão 2
+print("Executando Q2...")
+source(file.path(CODDIR, "2_curva_phillips.R"))
 
 # Adicione os próximos scripts conforme o avanço das demais questões da Entrega 2:
 # source(file.path(CODDIR, "3_analise_painel_q3.R"))
