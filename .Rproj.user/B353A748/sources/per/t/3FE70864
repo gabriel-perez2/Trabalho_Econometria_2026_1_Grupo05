@@ -3,7 +3,7 @@
     "path": "~/GitHub/Trabalho_Econometria_2026_1_Grupo05/code/1_coleta_e_merge.R",
     "project_path": "code/1_coleta_e_merge.R",
     "type": "r_source",
-    "hash": "161553984",
+    "hash": "2098956820",
     "contents": "",
     "dirty": false,
     "created": 1782149980540.0,
@@ -12,15 +12,15 @@
     "properties": {
         "source_window_id": "",
         "Source": "Source",
-        "cursorPosition": "139,58",
-        "scrollLine": "124"
+        "cursorPosition": "163,3",
+        "scrollLine": "142"
     },
     "folds": "",
-    "lastKnownWriteTime": 1782152834,
+    "lastKnownWriteTime": 1782154642,
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1782152834402,
+    "last_content_update": 1782154642962,
     "read_only": false,
     "read_only_alternatives": []
 }

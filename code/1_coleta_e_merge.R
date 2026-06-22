@@ -134,8 +134,19 @@ query_pib <- "
 base_pib <- read_sql(query_pib) |>
   mutate(id_municipio = as.character(id_municipio))
 
+# C.2b População 2010 (para calcular o per capita)
+query_pop <- "
+  SELECT id_municipio, populacao
+  FROM `basedosdados.br_ibge_populacao.municipio`
+  WHERE ano = 2010
+"
+base_pop <- read_sql(query_pop) |>
+  mutate(id_municipio = as.character(id_municipio))
+
 # C.3 PIB + Tordesilhas
-base_parcial <- left_join(base_pib, base_tordesilhas, by = "id_municipio")
+base_parcial <- base_pib |>
+  left_join(base_pop,         by = "id_municipio") |>
+  left_join(base_tordesilhas, by = "id_municipio")
 
 # -------------------------------------------------------------
 # PARTE D - Merge final + Auditoria
@@ -144,6 +155,13 @@ base_parcial <- left_join(base_pib, base_tordesilhas, by = "id_municipio")
 # D.1 base-mae = municipios 2010 (PIB); cola o historico de 1872
 base_q1 <- base_parcial |>
   left_join(b1872_com_id, by = "id_municipio")
+
+# D.1b criar a variável dependente: PIB per capita em log
+base_q1 <- base_q1 |>
+  mutate(
+    pib_pc     = pib / populacao,   # PIB per capita
+    log_pib_pc = log(pib_pc)        # variável dependente (log)
+  )
 
 # D.2 auditoria do merge final
 cat("Municipios com PIB:", nrow(base_q1), "\n")
