@@ -9,12 +9,11 @@ library(sf)
 library(basedosdados)
 
 # 2. Dados geográficos e Calculo de Tordesilhas
-
 munis <- read_municipality(year = 2010, showProgress = FALSE)
 ctd <- st_centroid(munis) # Acha o meio de cada município
 
 # Cria a linha imaginária de Tordesilhas com eixo longitudinal
-tord <- st_sfc(st_linestring(rbind(c(-46.62, -34), c(-46.62, 6))), crs = 4326)
+tord <- st_sfc(st_linestring(rbind(c(-46.62, -34), c(-46.62, 6))), crs = 4674)
 
 # Menor distância de cada município até a linha em km
 ctd$dist_tordesilhas_km <- as.numeric(st_distance(ctd, tord)) / 1000
@@ -26,7 +25,6 @@ base_tordesilhas <- ctd %>%
   mutate(id_municipio = as.character(id_municipio)) # Garante que o código é texto
 
 # 3. Puxando o PIB de 2010 (Variável Dependente)
-# ATENÇÃO: Para essa parte funcionar, você precisa do ID do projeto no Google Cloud
 set_billing_id("trab-econometria-g5")
 
 query_pib <- "
@@ -42,4 +40,25 @@ base_parcial <- left_join(base_pib, base_tordesilhas, by = "id_municipio")
 
 # 5. Salvando na pasta de arquivos temporários
 saveRDS(base_parcial, file.path(TMPDIR, "base_parcial_q1.rds"))
+
+# 6. Puxando os dados do Censo de 1872 (Variável Histórica) via CSV
+# Lendo o arquivo local (lembre-se de colocar o nome exato do seu csv)
+base_1872_bruta <- read_csv2(file.path(INPDIR, "Censo_1872_dados_tidy_versao2.csv"))
+
+# Limpando a base e calculando a proporção de escravizados
+base_1872 <- base_1872_bruta %>%
+  select(id_municipio, populacao_livre, populacao_escrava) %>%
+  mutate(id_municipio = as.character(id_municipio)) %>% 
+  mutate(pct_escravizados = populacao_escrava / (populacao_livre + populacao_escrava))
+
+# 7. Merge Final (Tordesilhas + PIB + Censo 1872)
+base_final_q1 <- left_join(base_parcial, base_1872, by = "id_municipio")
+
+# 8. Auditoria
+# Conta quantos municípios de 2010 ficaram com vazios nos dados de 1872
+municipios_sem_match <- sum(is.na(base_final_q1$populacao_escrava))
+print(paste("ATENÇÃO: Municípios de 2010 sem dados em 1872:", municipios_sem_match))
+
+# 9. Salvando a base consolidada e finalizada
+saveRDS(base_final_q1, file.path(TMPDIR, "base_completa_q1.rds"))
 
