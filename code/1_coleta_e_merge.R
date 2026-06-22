@@ -43,7 +43,7 @@ saveRDS(base_parcial, file.path(TMPDIR, "base_parcial_q1.rds"))
 
 # 6. Puxando os dados do Censo de 1872 (Variável Histórica) via CSV
 # Lendo o arquivo local (lembre-se de colocar o nome exato do seu csv)
-base_1872_bruta <- read_csv2(file.path(INPDIR, "Censo_1872_dados_tidy_versao2.csv"))
+base_1872_bruta <- read_csv2(file.path(INPDIR, "Censo_1872_dados_tidy_versao2.csv"), locale = locale(encoding = "latin1"))
 
 # Limpando a base e calculando a proporção de escravizados
 base_1872 <- base_1872_bruta %>%
