@@ -124,28 +124,14 @@ base_tordesilhas <- ctd |>
   select(id_municipio = code_muni, dist_tordesilhas_km) |>
   mutate(id_municipio = as.character(id_municipio))
 
-# C.2 PIB 2010 via Base dos Dados (variavel dependente)
-set_billing_id("trab-econometria-g5")
-query_pib <- "
-  SELECT id_municipio, pib
-  FROM `basedosdados.br_ibge_pib.municipio`
-  WHERE ano = 2010
-"
-base_pib <- read_sql(query_pib) |>
+# C.2 PIB + população 2010 (lidos do CSV congelado — sem Google Cloud)
+# Obs.: o pib_pop_2010.csv foi gerado uma vez via Base dos Dados (BigQuery)
+#       e versionado em input/, para o projeto rodar sem autenticação no Cloud.
+pib_pop <- read_csv(file.path(INPDIR, "pib_pop_2010.csv")) |>
   mutate(id_municipio = as.character(id_municipio))
 
-# C.2b População 2010 (para calcular o per capita)
-query_pop <- "
-  SELECT id_municipio, populacao
-  FROM `basedosdados.br_ibge_populacao.municipio`
-  WHERE ano = 2010
-"
-base_pop <- read_sql(query_pop) |>
-  mutate(id_municipio = as.character(id_municipio))
-
-# C.3 PIB + Tordesilhas
-base_parcial <- base_pib |>
-  left_join(base_pop,         by = "id_municipio") |>
+# C.3 junta com a distância a Tordesilhas
+base_parcial <- pib_pop |>
   left_join(base_tordesilhas, by = "id_municipio")
 
 # -------------------------------------------------------------
