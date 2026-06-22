@@ -27,7 +27,7 @@ dir.create(MISDIR, showWarnings = FALSE, recursive = TRUE)
 
 # Executa o script da Questão 1 (Coleta, Tratamento e Merge)
 print("Executando o pipeline da Questão 1...")
-source(file.path(CODDIR, "1_coleta_e_merge.R"))
+#source(file.path(CODDIR, "1_coleta_e_merge.R"))
 
 # Executa o script completo da Questão 2 (Curva de Phillips Brasileira)
 print("Executando o pipeline da Questão 2...")
