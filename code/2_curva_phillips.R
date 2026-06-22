@@ -102,6 +102,9 @@ ggsave(
   dpi = 300
 )
 
+#Exibindo gráfico em "Plots"
+grafico_séries
+
 print("Gráfico salvo com sucesso na pasta output!")
 
 # Carregar pacotes necessários para os testes (garanta que estão instalados)
@@ -132,45 +135,3 @@ print(teste_dw)
 teste_bg <- bgtest(modelo_estatico, order = 1)
 print(teste_bg)
 
-# ==============================================================================
-# SCRIPT DE AUDITORIA: CHECAGEM DE SANIDADE DOS DADOS (CORRIGIDO)
-# Objetivo: Validar alinhamento de datas, formatos e escalas antes do MQO
-# ==============================================================================
-
-cat("\n==================================================================\n")
-cat("📊 PROTOCOLO DE VALIDAÇÃO DA BASE DE DADOS (CORRIGIDO)\n")
-cat("==================================================================\n\n")
-
-# 1. Validação de Estrutura Estrutural
-cat("1. ESTRUTURA E DIMENSÕES DA BASE:\n")
-cat("Total de observações (linhas):", nrow(base_phillips), "\n")
-cat("Total de variáveis (colunas):", ncol(base_phillips), "\n\n")
-
-# 2. Validação do Objeto Temporal
-cat("2. VERIFICAÇÃO DO FORMATO DA DATA:\n")
-classe_data <- class(base_phillips$data)
-cat("Classe da coluna de datas:", paste(classe_data, collapse = ", "), "\n")
-cat("Período efetivo da base:", as.character(min(base_phillips$data)), "até", as.character(max(base_phillips$data)), "\n\n")
-
-# 3. Verificação de Dados Faltantes (NAs ocultos) - CORRIGIDO
-cat("3. CONTAGEM DE DADOS FALTANTES (NAs):\n")
-colunas_interesse <- c("data", "inf", "desemp", "exp_inf")
-nas_por_coluna <- colSums(is.na(base_phillips[, colunas_interesse, drop = FALSE]))
-print(nas_por_coluna)
-
-# 4. Análise Estatística de Escala e Tipos - CORRIGIDO
-cat("\n4. RESUMO ESTATÍSTICO DE ESCALA:\n")
-print(summary(base_phillips[, colunas_interesse, drop = FALSE]))
-
-# 5. Verificação de Lacunas Temporais (Buracos na série)
-cat("\n5. VERIFICAÇÃO DE CONTINUIDADE (Buracos na série):\n")
-dif_dias <- as.numeric(diff(sort(base_phillips$data)))
-if (any(dif_dias > 32)) {
-  cat("⚠️ ALERTA: Existem quebras ou meses faltando na sequência cronológica!\n")
-} else {
-  cat("✅ Sucesso: A série é perfeitamente contínua cronologicamente (mensal).\n")
-}
-
-cat("\n==================================================================\n")
-cat("🏁 FIM DO PROTOCOLO DE VALIDAÇÃO\n")
-cat("==================================================================\n\n")
