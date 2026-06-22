@@ -25,13 +25,15 @@ dir.create(MISDIR, showWarnings = FALSE, recursive = TRUE)
 # 3. Ordem de Execução dos Scripts (Pipeline do Projeto)
 # ==============================================================================
 
-# Se houver um script anterior de leitura/limpeza geral, insira-o primeiro:
-# source(file.path(CODDIR, "1_limpeza_dados_geral.R"))
+# Executa o script da Questão 1 (Coleta, Tratamento e Merge)
+print("Executando o pipeline da Questão 1...")
+source(file.path(CODDIR, "1_coleta_e_merge.R"))
 
 # Executa o script completo da Questão 2 (Curva de Phillips Brasileira)
+print("Executando o pipeline da Questão 2...")
 source(file.path(CODDIR, "2_curva_phillips.R")) 
 
-# Adicione os próximos scripts conforme o avanço das demais questões:
+# Adicione os próximos scripts conforme o avanço das demais questões da Entrega 2:
 # source(file.path(CODDIR, "3_analise_painel_q3.R"))
 
 print("Todo o pipeline do projeto foi executado com sucesso a partir do Master!")
