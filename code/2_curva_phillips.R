@@ -1,6 +1,5 @@
 # ###############################################################################
 # Questão 2: Curva de Phillips Brasileira
-# Autor: João Pedro Brauna Torres de Melo
 # Grupo 05 - Econometria I (2026.1)
 # ###############################################################################
 
@@ -124,7 +123,7 @@ grafico_series <- ggplot(base_grafico, aes(x = data, y = valor, color = serie)) 
   theme_minimal() +
   theme(legend.position = "none", strip.text = element_text(face = "bold", size = 11), plot.title = element_text(face = "bold", size = 14))
 
-ggsave(filename = file.path(OUTDIR, "grafico_series_phillips.png"), plot = grafico_series, width = 10, height = 7, dpi = 300)
+ggsave(filename = file.path(OUTDIR, "grafico_series_phillips_q2.png"), plot = grafico_series, width = 10, height = 7, dpi = 300)
 
 # ==============================================================================
 # 6. Gráficos de Dispersão: Estático vs. Dinâmico
@@ -141,7 +140,7 @@ grafico_linear <- ggplot(base_phillips, aes(x = desemp, y = inf)) +
     x = "Taxa de Desemprego (%)", y = "Inflação Mensal (IPCA, %)", caption = "Fonte: SGS / BCB"
   ) + theme_minimal()
 
-ggsave(filename = file.path(OUTDIR, "grafico_phillips_linear.png"), plot = grafico_linear, width = 8, height = 6, dpi = 300)
+ggsave(filename = file.path(OUTDIR, "grafico_phillips_linear_q2.png"), plot = grafico_linear, width = 8, height = 6, dpi = 300)
 
 # Não-linear com Trajetória Temporal
 grafico_trajetoria <- ggplot(base_phillips, aes(x = desemp, y = inf)) +
@@ -155,7 +154,7 @@ grafico_trajetoria <- ggplot(base_phillips, aes(x = desemp, y = inf)) +
     x = "Taxa de Desemprego (%)", y = "Inflação Mensal (IPCA, %)", caption = "Fonte: SGS / BCB"
   ) + theme_minimal()
 
-ggsave(filename = file.path(OUTDIR, "grafico_phillips_trajetoria.png"), plot = grafico_trajetoria, width = 9, height = 6, dpi = 300)
+ggsave(filename = file.path(OUTDIR, "grafico_phillips_trajetoria_q2.png"), plot = grafico_trajetoria, width = 9, height = 6, dpi = 300)
 
 # ==============================================================================
 # 7. Estimação Estática, Testes e Exportação das Tabelas (TXT e LaTeX)
@@ -170,13 +169,13 @@ print(bgtest(modelo_estatico, order = 1))
 stargazer(modelo_estatico, 
           type = "text", 
           title = "Curva de Phillips Estática para o Brasil",
-          out = file.path(OUTDIR, "tabela_modelo_estatico.txt"))
+          out = file.path(OUTDIR, "tabela_modelo_estatico_q2.txt"))
 
 stargazer(modelo_estatico, 
           type = "latex", header = FALSE,
           title = "Curva de Phillips Estática para o Brasil",
           covariate.labels = c("Taxa de Desemprego"), dep.var.labels = c("Inflação Mensal (IPCA)"),
-          out = file.path(OUTDIR, "tabela_modelo_estatico.tex"))
+          out = file.path(OUTDIR, "tabela_modelo_estatico_q2.tex"))
 
 # ==============================================================================
 # 8. Estimação da Curva de Phillips Dinâmica e Efeitos de Longo Prazo
@@ -210,7 +209,7 @@ stargazer(modelo_dinamico, modelo_dinamico,
           se = list(NULL, se_hac), 
           type = "text", 
           title = "Curva de Phillips Dinâmica: MQO vs. Correção HAC",
-          out = file.path(OUTDIR, "tabela_modelo_dinamico.txt"))
+          out = file.path(OUTDIR, "tabela_modelo_dinamico_q2.txt"))
 
 stargazer(modelo_dinamico, modelo_dinamico,
           type = "latex", header = FALSE,
@@ -218,6 +217,6 @@ stargazer(modelo_dinamico, modelo_dinamico,
           title = "Curva de Phillips Dinâmica: MQO vs. Correção HAC",
           covariate.labels = c("Taxa de Desemprego", "Inflação Defasada (t-1)", "Expectativa de Inflação"),
           dep.var.labels = c("Inflação Mensal (IPCA)"), column.labels = c("MQO", "HAC (Newey-West)"),
-          out = file.path(OUTDIR, "tabela_modelo_dinamico.tex"))
+          out = file.path(OUTDIR, "tabela_modelo_dinamico_q2.tex"))
 
 print("Script executado com sucesso. Todos os formatos (.txt e .tex) e gráficos foram salvos na pasta output!")
