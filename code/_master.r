@@ -10,3 +10,5 @@ INPDIR <- file.path(ROOT, "input")
 OUTDIR <- file.path(ROOT, "output")
 TMPDIR <- file.path(ROOT, "tmp")
 CODDIR <- file.path(ROOT, "code")
+
+source(file.path(CODDIR, "1_coleta_e_merge.R"))
