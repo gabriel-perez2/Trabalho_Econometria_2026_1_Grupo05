@@ -41,28 +41,28 @@ base_parcial <- left_join(base_pib, base_tordesilhas, by = "id_municipio")
 # 5. Salvando na pasta de arquivos temporários
 saveRDS(base_parcial, file.path(TMPDIR, "base_parcial_q1.rds"))
 
-# 6. Puxando e filtrando os dados do Censo de 1872
-base_1872_bruta <- read_csv2(file.path(INPDIR, "Censo_1872_dados_tidy_versao2.csv"), locale = locale(encoding = "latin1"))
+#parte 6 tá dando erro:
 
+# 6. Puxando e limpando os dados do Censo de 1872
 base_1872 <- base_1872_bruta %>%
-  # Seleciona as colunas que usaremos
+  # Seleciona as colunas essenciais
   select(id_municipio = MunicId, condicao = Sexo_Condicao, total = Total_Almas) %>%
-  # Filtra as duas linhas do total de livres e escravizados
+  
+  # Isso exclui as linhas de gênero que causariam a dupla contagem
   filter(condicao %in% c("Total Livres", "Total Escravizados")) %>%
-  # Desempilha essas duas linhas
-  pivot_wider(
-    id_cols = id_municipio, 
-    names_from = condicao, 
-    values_from = total
-  ) %>%
-  # Renomeia para nomes simples sem espaços
-  rename(
-    pop_livre = `Total Livres`,
-    pop_escrava = `Total Escravizados`
-  ) %>%
-  # Finaliza o cálculo
+  
+  # Agrupa e soma por segurança
+  group_by(id_municipio, condicao) %>%
+  summarise(total = sum(total, na.rm = TRUE), .groups = "drop") %>%
+  
+  # Transforma linhas em colunas
+  pivot_wider(names_from = condicao, values_from = total) %>%
+  
+  # Calcula a proporção usando os totais limpos
   mutate(
     id_municipio = as.character(id_municipio),
+    pop_livre = `Total Livres`,
+    pop_escrava = `Total Escravizados`,
     pct_escravizados = pop_escrava / (pop_livre + pop_escrava)
   )
 
