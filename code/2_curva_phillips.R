@@ -71,7 +71,7 @@ saveRDS(base_phillips, file.path(TMPDIR, "base_phillips_q2.rds"))
 # 4. SCRIPT DE AUDITORIA: CHECAGEM DE SANIDADE DOS DADOS
 # ==============================================================================
 cat("\n==================================================================\n")
-cat("📊 PROTOCOLO DE VALIDAÇÃO DA BASE DE DADOS\n")
+cat(" PROTOCOLO DE VALIDAÇÃO DA BASE DE DADOS\n")
 cat("==================================================================\n\n")
 
 cat("1. ESTRUTURA E DIMENSÕES DA BASE:\n")
@@ -88,9 +88,9 @@ print(colSums(is.na(base_phillips[, colunas_interesse, drop = FALSE])))
 cat("\n4. VERIFICAÇÃO DE CONTINUIDADE (Buracos na série):\n")
 dif_dias <- as.numeric(diff(sort(base_phillips$data)))
 if (any(dif_dias > 32)) {
-  cat("⚠️ ALERTA: Existem quebras ou meses faltando na sequência cronológica!\n")
+  cat("️ ALERTA: Existem quebras ou meses faltando na sequência cronológica!\n")
 } else {
-  cat("✅ Sucesso: A série é perfeitamente contínua cronologicamente (mensal).\n")
+  cat(" Sucesso: A série é perfeitamente contínua cronologicamente (mensal).\n")
 }
 cat("\n==================================================================\n\n")
 
@@ -182,7 +182,7 @@ stargazer(modelo_estatico,
 # 8. Estimação da Curva de Phillips Dinâmica e Efeitos de Longo Prazo
 # ==============================================================================
 cat("\n==================================================================\n")
-cat("🚀 ESTIMANDO O MODELO DINÂMICO CORRIGIDO (ITEM 5)\n")
+cat(" ESTIMANDO O MODELO DINÂMICO CORRIGIDO (ITEM 5)\n")
 cat("==================================================================\n\n")
 
 base_dinamica <- base_phillips %>% arrange(data) %>% mutate(inf_lag1 = dplyr::lag(inf, 1)) %>% drop_na()
@@ -200,7 +200,7 @@ cat("\nEfeito de LONGO PRAZO do Desemprego:", round(efeito_lp, 4), "\n\n")
 # 9. Correção de Erros-Padrão HAC (Newey-West) e Exportação Final
 # ==============================================================================
 cat("\n==================================================================\n")
-cat("🛡️ CORREÇÃO DE ERROS-PADRÃO HAC - NEWEY-WEST (ITEM 6)\n")
+cat("️ CORREÇÃO DE ERROS-PADRÃO HAC - NEWEY-WEST (ITEM 6)\n")
 cat("==================================================================\n\n")
 
 matriz_hac <- NeweyWest(modelo_dinamico, prewhite = FALSE, adjust = TRUE)
