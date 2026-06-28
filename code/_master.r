@@ -37,5 +37,8 @@ source(file.path(CODDIR, "5_testes_f.R"))
 print("Executando Q2...")
 source(file.path(CODDIR, "2_curva_phillips.R"))
 
+# Questão 3
+print("Executando Q3...")
+source(file.path(CODDIR, "3_Dados.em.painel.R"
 
 print("Todo o pipeline do projeto foi executado com sucesso a partir do Master!")
