@@ -1,1 +1,8 @@
+# 6 Erros clusterizados
+fe_cl <- coeftest(fe_twoway, 
+                  vcov = vcovHC(fe_twoway, type = "HC1", cluster = "group"))
 
+stargazer(fe_twoway, 
+          se = list(fe_cl[, "Std. Error"]), 
+          type = "latex",
+          title = "Resultados com Erros Clusterizados")
