@@ -1,1 +1,10 @@
+# 5 Efeitos fixos de dois sentidos #
 
+fe_twoway <- plm(log(crmrte) ~ log(prbarr) + log(polpc) +
+                   log(density) + log(taxpc),
+                 data = Crime, model = "within",
+                 effect = "twoways",
+                 index = c("county", "year"))
+summary(fe_twoway)
+stargazer(fe_county, fe_twoway, type = "latex",
+          column.labels = c("FE condado", "FE dois sentidos"))
