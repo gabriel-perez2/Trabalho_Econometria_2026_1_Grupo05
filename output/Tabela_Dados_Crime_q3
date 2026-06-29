@@ -1,0 +1,15 @@
+data('Crime', package = 'plm')
+
+stargazer(Crime, type = 'text', title = 'Estatísticas Descritivas')
+
+# Confirma valores de locais, anos e amostras #
+
+length(unique(Crime$county))
+length(unique(Crime$year))
+nrow(Crime) == 90 * 7
+
+# Tabela com dados desses parâmetros especificados #
+
+BTC <- as.data.frame(Crime[, c('crmrte','prbarr','polpc', 'density', 'taxpc')])
+
+stargazer(BTC, type = 'latex', title = 'Estatísticas descritivas.tab')
