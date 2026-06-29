@@ -1,1 +1,8 @@
-
+fe_county <- plm(log(crmrte) ~ log(prbarr) + log(polpc) +
+                   log(density) + log(taxpc),
+                 data = Crime, model = "within",
+                 effect = "individual",
+                 index = c("county", "year"))
+summary(fe_county)
+stargazer(pooled, fe_county, type = "latex",
+          column.labels = c("Pooled OLS", "Efeitos Fixos"))
