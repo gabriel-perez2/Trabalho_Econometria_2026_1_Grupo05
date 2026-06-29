@@ -24,7 +24,7 @@ nrow(Crime) == 90 * 7
 
 BTC <- as.data.frame(Crime[, c('crmrte','prbarr','polpc', 'density', 'taxpc')])
 
-stargazer(BTC, type = 'text', title = 'Estatísticas descritivas.tab')
+stargazer(BTC, type = 'latex', title = 'Estatísticas descritivas.tab')
 
 # 2 Faz a regressão do modelo linear/ Traz o resumo do modelo/ Plota os valores em lista
 
@@ -39,7 +39,7 @@ pooled <- plm(log(crmrte) ~ log(prbarr) + log(polpc) +
               index = Lugar_Ano)
 
 
-stargazer(pooled, type = "text")
+stargazer(pooled, type = "latex")
 
 # 3.a Traz um gráfico dos resíduos ao quadrado
 
@@ -91,7 +91,7 @@ bptest(pooled, ~ log(prbarr) + log(polpc) +
          I(log(prbarr)*log(polpc)), data = as.data.frame(Crime))
 
 pooled_hc1 <- coeftest(pooled, vcov = vcovHC(pooled, type = "HC1"))
-stargazer(pooled, pooled_hc1, type = "text",
+stargazer(pooled, pooled_hc1, type = "latex",
           column.labels = c("OLS usual", "OLS + HC1"))
 
 # 4 Efeitos fixos within e comparação com pooled # 
@@ -102,7 +102,7 @@ fe_county <- plm(log(crmrte) ~ log(prbarr) + log(polpc) +
                  effect = "individual",
                  index = c("county", "year"))
 summary(fe_county)
-stargazer(pooled, fe_county, type = "text",
+stargazer(pooled, fe_county, type = "latex",
           column.labels = c("Pooled OLS", "Efeitos Fixos"))
 
 # 5 Efeitos fixos de dois sentidos #
@@ -113,7 +113,7 @@ fe_twoway <- plm(log(crmrte) ~ log(prbarr) + log(polpc) +
                  effect = "twoways",
                  index = c("county", "year"))
 summary(fe_twoway)
-stargazer(fe_county, fe_twoway, type = "text",
+stargazer(fe_county, fe_twoway, type = "latex",
           column.labels = c("FE condado", "FE dois sentidos"))
 
 # 6 Erros clusterizados
@@ -122,5 +122,5 @@ fe_cl <- coeftest(fe_twoway,
 
 stargazer(fe_twoway, 
           se = list(fe_cl[, "Std. Error"]), 
-          type = "text",
+          type = "latex",
           title = "Resultados com Erros Clusterizados")
