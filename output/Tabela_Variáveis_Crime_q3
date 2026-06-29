@@ -1,0 +1,14 @@
+# 2 Faz a regressão do modelo linear/ Traz o resumo do modelo/ Plota os valores em lista
+
+
+Lugar_Ano <- c('county', 'year')
+
+
+pooled <- plm(log(crmrte) ~ log(prbarr) + log(polpc) + 
+                log(density) + log(taxpc),
+              data = Crime, 
+              model = 'pooling',
+              index = Lugar_Ano)
+
+
+stargazer(pooled, type = "latex")
