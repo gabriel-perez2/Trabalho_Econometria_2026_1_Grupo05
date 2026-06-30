@@ -1,127 +1,61 @@
 # Domain Profile
 
-<!--
-HOW TO USE: Fill this in manually OR let /discover (interactive interview) generate it.
-All agents read this file to calibrate their field-specific behavior.
-Delete sections that don't apply. Add sections specific to your field.
-If no field is specified, agents default to applied economics.
--->
-
 ## Field
 
-**Primary:** [e.g., Health Economics, Labor Economics, Development, IO, Public Finance]
-**Adjacent subfields:** [e.g., Labor, Public, IO — fields whose methods and journals overlap]
+**Primary:** Economia da Educação, Avaliação de Políticas Públicas, Econometria Aplicada.
+**Adjacent subfields:** Economia Regional, Economia da Infraestrutura.
 
 ---
 
 ## Target Journals (ranked by tier)
 
-<!-- The Orchestrator uses this for journal selection. The Librarian prioritizes these in searches. -->
-
 | Tier | Journals |
 |------|----------|
-| Top-5 | AER, Econometrica, JPE, QJE, REStud |
-| Top field | [e.g., JHE, RAND JE, AEJ:EP, AEJ:Applied] |
-| Strong field | [e.g., Health Affairs, AJHE, JPubE, JHR] |
-| Specialty | [e.g., Medical Care, Health Services Research] |
+| Top field | Revista Brasileira de Economia (RBE), Estudos Econômicos |
+| Strong field | Pesquisa e Planejamento Econômico (PPE), Revista Economia da ANPEC |
 
 ---
 
 ## Common Data Sources
 
-<!-- The Explorer prioritizes these. The explorer-critic knows their quirks. -->
-
 | Dataset | Type | Access | Notes |
 |---------|------|--------|-------|
-| [e.g., CPS] | [survey/admin/panel] | [public/restricted] | [key strengths and limitations] |
+| INEP (IDEB) | Censo/Admin | Público | Contém notas padronizadas e fluxo escolar. Chave: id_municipio. |
+| Anatel (Backhaul) | Admin | Público | Lista infraestrutura. Municípios ausentes devem ser tratados como 0 (sem backhaul). |
+| IBGE (PIB/Diretórios) | Censo/Admin | Público | Usado para controles populacionais, geográficos e econômicos. |
 
 ---
 
 ## Common Identification Strategies
 
-<!-- The Strategist considers these first. The strategist-critic knows field-specific threats. -->
-
 | Strategy | Typical Application | Key Assumption to Defend |
 |----------|-------------------|------------------------|
-| [e.g., State-level DiD] | [Policy variation across states] | [Parallel trends in outcomes across treated/control states] |
+| MQO (Cross-section) | Efeitos de infraestrutura no IDEB (2017) | Seleção em observáveis (embora saibamos haver forte risco de viés de variável omitida e endogeneidade na alocação de backhaul). |
 
 ---
 
 ## Field Conventions
 
-<!-- The Coder and Writer follow these. The writer-critic checks for them. -->
-
-- [e.g., Binary outcomes → report LPM alongside logit/probit marginal effects]
-- [e.g., Cost outcomes → log transform or GLM (Gamma, log link)]
-- [e.g., Clustering at state level for state-level policy variation]
-- [e.g., Always discuss moral hazard / adverse selection implications]
-- [e.g., Welfare analysis expected in top-5 submissions]
+- **Programação em R:** Uso estrito do ecossistema Tidyverse (`dplyr`, `tidyr`, `readr`) para manipulação de dados.
+- **Modelagem Econométrica:** Uso de pacotes padrão como `lm()` ou `fixest::feols()`.
+- **Tratamento de Dados:** Ao realizar `left_join` com bases de infraestrutura (Anatel), transformar `NAs` em `0` para criar a variável *dummy*.
+- **Controles Contínuos:** Variáveis com alta variância e assimetria (ex: PIB e População) devem ser transformadas via `log()` para interpretar semielasticidades e reduzir peso de *outliers*.
+- **Erros-Padrão:** Sempre reportar regressões com erros-padrão robustos à heterocedasticidade (ex: HC1 ou HC3) usando pacotes como `sandwich` e `lmtest`, ou via `fixest`.
 
 ---
 
 ## Notation Conventions
 
-<!-- The Writer and writer-critic enforce these. -->
-
 | Symbol | Meaning | Anti-pattern |
 |--------|---------|-------------|
-| [e.g., $Y_{it}$] | [Outcome for individual i at time t] | [Don't use $y$ without subscripts] |
-
----
-
-## Seminal References
-
-<!-- The Librarian ensures these are cited when relevant. The strategist-critic knows their methods. -->
-
-| Paper | Why It Matters |
-|-------|---------------|
-| [e.g., Finkelstein et al. (2012)] | [Oregon HIE — gold standard for insurance effects] |
-
----
-
-## Theoretical Foundational References
-
-<!-- The Theorist and theorist-critic default to these anchors when building or reviewing a theory section.
-     Only needed if the paper has a formal theory section (econometric methods, theory+empirics,
-     structural identification, or methodological reduced-form).
-     Leave empty to fall back to the generic econometric theory defaults baked into the theorist agent. -->
-
-| Topic | Anchor references |
-|-------|------------------|
-| [e.g., DiD with staggered adoption] | [e.g., Callaway & Sant'Anna (2021); Sant'Anna & Zhao (2020)] |
-| [e.g., Semiparametric efficiency] | [e.g., Newey (1990, 1994); Bickel-Klaassen-Ritov-Wellner (1993)] |
-
----
-
-## Paper Author Team
-
-<!-- Used by the theorist-critic to calibrate respect. If the authors are themselves among the reference
-     literature on a topic, the critic avoids lecturing them on their own contributions.
-     List author surnames + the topics they are foundational on. -->
-
-| Author | Foundational on |
-|--------|----------------|
-| [e.g., Callaway] | [DiD with staggered adoption, $ATT(g,t)$] |
+| $Y_i$ | Variável dependente: IDEB do município i | Não usar $Y$ sem subscrito de município |
+| $D_i$ ou $X_i$ | Variável de interesse: Dummy de Backhaul do município i | |
+| $\varepsilon_i$ | Termo de erro aleatório | |
 
 ---
 
 ## Field-Specific Referee Concerns
 
-<!-- The domain-referee and methods-referee watch for these. -->
-
-- [e.g., "Why not use the Oregon HIE?" — must address if studying insurance effects]
-- [e.g., "Selection into treatment" — always a concern in health care utilization studies]
-- [e.g., "Moral hazard vs adverse selection" — referees expect you to distinguish]
-- [e.g., "External validity" — Medicaid population ≠ general population]
-
----
-
-## Quality Tolerance Thresholds
-
-<!-- Customize for your domain's standards. Used by quality.md. -->
-
-| Quantity | Tolerance | Rationale |
-|----------|-----------|-----------|
-| Point estimates | [e.g., 1e-6] | [Numerical precision] |
-| Standard errors | [e.g., 1e-4] | [MC variability] |
-| Coverage rates | [e.g., ± 0.01] | [Simulation with B reps] |
+- "Endogeneidade na alocação da infraestrutura" — Municípios mais ricos recebem backhaul primeiro.
+- "Viés de variável omitida" — Fatores não observados (ex: qualidade da gestão municipal) afetam tanto a chegada da internet quanto o IDEB.
+- "Causalidade" — Devemos ser modestos e afirmar que os resultados apontam correlações/associações, e não relações estritamente causais, dada a limitação do cross-section simples.
