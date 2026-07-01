@@ -3,8 +3,7 @@
  
 # 1. Carregamento centralizado de pacotes
 if (!require("pacman")) install.packages("pacman")
-pacman::p_load(tidyverse, stargazer, lmtest, sandwich, car, plm, fixest,
-               plotly, basedosdados, wooldridge, geobr, sf)
+pacman::p_load(tidyverse, stargazer, lmtest, sandwich, car, plm, fixest, patchwork, plotly, basedosdados, wooldridge, geobr, sf)
  
 # 2. Caminhos e diretorios
 # Funciona rodando da raiz do projeto OU de dentro de code/
