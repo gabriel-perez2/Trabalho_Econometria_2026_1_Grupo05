@@ -4,10 +4,10 @@ Repositório do trabalho de Econometria I (IE-UFRJ, Prof. Vitor Pereira). O proj
 
 Grupo:
 
-Gabriel Perez Franco — DRE 123176457
-Guilherme Coelho Barbosa — DRE 122130327
-João Pedro Braúna Torres de Melo — DRE 115154221
-Pedro Henrique Rosa Morais — DRE 123593895
+Gabriel Perez Franco - DRE 123176457
+Guilherme Coelho Barbosa - DRE 122130327
+João Pedro Braúna Torres de Melo - DRE 115154221
+Pedro Henrique Rosa Morais - DRE 123593895
 
 O que foi realizado:
 
