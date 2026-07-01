@@ -17,12 +17,12 @@ Pergunta: características do Brasil Império ainda explicam diferenças de rend
 
 Bases: Base dos Dados (PIB municipal, IBGE) e Censo de 1872 (escravizados, via UFMG/Base dos Dados). A distância a Tordesilhas foi calculada em R (geobr + sf).
 
-Questão 2 — Curva de Phillips brasileira (séries de tempo)
+Questão 2 - Curva de Phillips brasileira (séries de tempo)
 
 Pergunta: como se comporta a relação inflação-desemprego no Brasil entre 2012 e 2026? Partimos do modelo estático (frágil, com forte autocorrelação) e evoluímos para a Curva de Phillips dinâmica, com inércia e expectativas, corrigindo a inferência com erros-padrão HAC (Newey-West).
 Bases: SGS/API do Banco Central - IPCA (inflação), taxa de desemprego (PNAD Contínua) e expectativas de inflação (Focus).
 
-Questão 3 — Dados em painel: crime e dissuasão
+Questão 3 - Dados em painel: crime e dissuasão
 
 Pergunta: maior probabilidade de prisão e mais policiamento reduzem o crime? Usamos o painel de Cornwell & Trumbull (1994) - 90 condados da Carolina do Norte, 1981-1987. Estimamos MQO agrupado, diagnosticamos heterocedasticidade (Breusch-Pagan e White), avançamos para efeitos fixos de condado e de dois sentidos, e reportamos erros-padrão clusterizados.
 Base: data("Crime", package = "plm") - sem download externo.
