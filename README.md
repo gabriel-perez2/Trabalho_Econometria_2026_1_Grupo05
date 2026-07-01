@@ -5,11 +5,8 @@ Repositório do trabalho de Econometria I (IE-UFRJ, Prof. Vitor Pereira). O proj
 Grupo:
 
 Gabriel Perez Franco - DRE 123176457
-
 Guilherme Coelho Barbosa - DRE 122130327
-
 João Pedro Braúna Torres de Melo - DRE 115154221
-
 Pedro Henrique Rosa Morais - DRE 123593895
 
 O que foi realizado:
@@ -43,8 +40,8 @@ Onde estão as interpretações:
 output/interpretacoes/relatorio_q1_q2.pdf - Questões 1 e 2 (persistência histórica + Curva de Phillips).
 output/interpretacoes/relatorio_q3.pdf - Questão 3 (dados em painel).
 
-Como rodar
+Como rodar:
 
-Abra o RProject na raiz do projeto.
-Abra code/_master.R e ajuste o caminho ROOT para a pasta do projeto na sua máquina.
-Rode o _master.R do início ao fim: ele carrega os pacotes (via pacman), define INPDIR/OUTDIR/TMPDIR/CODDIR e chama os scripts de cada questão na ordem correta.
+Abra o RProject na raiz do projeto
+Rode code/_master.r do início ao fim.
+
