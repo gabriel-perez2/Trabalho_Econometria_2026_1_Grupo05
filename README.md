@@ -1,3 +1,4 @@
+# Projeto de Econometria - Educação
 Econometria I - Trabalho 2026.1 (Grupo 5)
 
 Repositório do trabalho de Econometria I (IE-UFRJ, Prof. Vitor Pereira). O projeto reúne três exercícios empíricos em R com: um de corte transversal, um de séries de tempo e um de dados em painel, sendo todos reproduzíveis a partir do code/_master.R.

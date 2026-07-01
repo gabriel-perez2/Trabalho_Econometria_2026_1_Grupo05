@@ -40,3 +40,20 @@ message("Executando Q3...")
 source(file.path(CODDIR, "Q3", "3_Dados.em.painel.R"))
  
 message("Pipeline executado com sucesso a partir do _master.r!")
+
+
+# ==============================================================================
+# 4. Scripts adicionais do merge (antigo _master.R da raiz)
+# ==============================================================================
+
+# Pacotes adicionais (fixest, stargazer e here já foram carregados no item 1,
+# mas here talvez não esteja; se quiser garantir, adicione here:
+if (!require("here")) install.packages("here")
+library(here)
+
+# Carregando scripts extras que estavam na raiz
+# Usa CODDIR (já definido no item 2) para localizar os arquivos dentro de code/
+source(file.path(CODDIR, "01_prepara_dados.R"))
+source(file.path(CODDIR, "02_regressoes.R"))
+
+message("Scripts adicionais executados com sucesso.")
